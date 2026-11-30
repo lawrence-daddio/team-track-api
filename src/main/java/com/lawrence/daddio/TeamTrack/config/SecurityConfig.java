@@ -22,6 +22,9 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+                // Uses the CorsConfigurationSource bean (see CorsConfig) so preflight requests are
+                // answered before authentication is required.
+                .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
                         // Public: the login endpoint (no token exists yet) and the dev-only H2 console.
                         .requestMatchers("/h2-console/**", "/auth/login").permitAll()
